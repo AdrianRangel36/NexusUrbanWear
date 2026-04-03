@@ -5,17 +5,27 @@ import Cart from "../screens/CartScreen";
 import ProductDetail from "../screens/ProductDetailScreen";
 import ProductList from "../screens/ProductListScreen";
 import Profile from "../screens/ProfileScreen";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import ConfigScreen from "../screens/ConfigScreen";
+import { ThemeContext } from "../context/ThemeContext";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
 function HomeStack({ cart, setCart }) {
+  const { colors, isDarkMode } = useContext(ThemeContext);
+
   return (
-    <Stack.Navigator>
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: isDarkMode ? "#2c2c2c" : "#fff", 
+        },
+        headerTintColor: colors.text, 
+      }}
+    >
       <Stack.Screen
         name="Home"
         component={HomeScreen}
@@ -35,10 +45,24 @@ function HomeStack({ cart, setCart }) {
 
 export default function AppNavigator() {
   const [cart, setCart] = useState([]);
+  const { colors, isDarkMode } = useContext(ThemeContext);
+
   return (
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
+          tabBarStyle: {
+            backgroundColor: isDarkMode ? "#2c2c2c" : "#fff", // Fondo de la barra inferior
+            borderTopColor: isDarkMode ? "#111" : "#e0e0e0", // Borde superior sutil
+          },
+          tabBarActiveTintColor: colors.primary, // Color del icono activo
+          tabBarInactiveTintColor: "gray",       // Color del icono inactivo
+          
+          headerStyle: {
+            backgroundColor: isDarkMode ? "#2c2c2c" : "#fff", // Fondo del header de las tabs
+          },
+          headerTintColor: colors.text, // Color del título en las tabs
+          
           tabBarIcon: ({ color, size }) => {
             let iconName = {
               Inicio: "home",

@@ -1,8 +1,10 @@
 import { View, StyleSheet, FlatList, Text } from "react-native";
-import globalstyles from "../styles/globalStyles";
+import useGlobalStyles from "../styles/globalStyles";
 import ProductCard from "../components/ProductCard";
 
 export default function ProductList({ navigation }) {
+  const globalstyles = useGlobalStyles();
+
   const products = [
     {
       id: "1",
@@ -40,6 +42,7 @@ export default function ProductList({ navigation }) {
       imagelink: require("../../assets/img_5.png"),
     },
   ];
+
   return (
     <View style={globalstyles.container}>
       <Text style={globalstyles.screenTitle}>Catálogo de productos</Text>
